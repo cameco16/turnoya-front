@@ -81,7 +81,7 @@ const paginas = {
     let fecha = dias.includes(b.fecha) ? b.fecha : dias.find((f) => D.disponibilidad(b.barberoId, f, s.duracion).some((x) => x.libre)) || dias[0];
     $("[data-mes]").textContent = `${D.mesAnio(fecha)[0].toUpperCase()}${D.mesAnio(fecha).slice(1)}. Desliza para ver más días.`;
     $("[data-dias]").innerHTML = dias.map((f) => {
-      const d = D.deISO(f), letra = D.nombreDia(f)[0].toUpperCase();
+      const d = D.deISO(f), nd = D.nombreDia(f), letra = nd[0].toUpperCase() + nd.slice(1, 3);
       return `<label class="dia"><input type="radio" name="dia" value="${f}" aria-label="${D.fechaLarga(f)}"${f === fecha ? " checked" : ""}><span>${letra}<b>${d.getDate()}</b></span></label>`;
     }).join("");
     const pintar = () => {
@@ -226,7 +226,8 @@ Object.assign(paginas, {
         const s = D.servicio(r.servicioId), b = D.barbero(r.barberoId);
         const acc = r.estado === "pendiente" ? `<button class="btn btn--secundario btn--chico" type="button" data-accion="atendida" data-codigo="${r.codigo}">Atendido<span class="sr"> ${esc(r.cliente)}</span></button>
           <button class="btn btn--secundario btn--chico" type="button" data-accion="no_asistio" data-codigo="${r.codigo}">No llegó<span class="sr"> ${esc(r.cliente)}</span></button>` : "";
-        return `<tr><th scope="row">${D.horaLegible(r.hora)}</th><td>${esc(r.cliente)}<span class="solo-movil">${esc(s?.nombre || "")} con ${esc(b?.nombre || "")}</span></td>
+        return `<tr><th scope="row">${D.horaLegible(r.hora)}</th><td>${esc(r.cliente)}<span class="solo-movil">${esc(s?.nombre || "")} con ${esc(b?.nombre || "")} · ${r.codigo}</span></td>
+          <td class="solo-escritorio codigo-celda">${r.codigo}</td>
           <td class="solo-escritorio">${esc(s?.nombre || "")}</td><td class="solo-escritorio">${esc(b?.nombre || "")}</td>
           <td><span class="estado estado--${cl}">${et}</span></td><td><div class="acciones-fila">${acc}</div></td></tr>`;
       }).join("");
@@ -236,9 +237,16 @@ Object.assign(paginas, {
     $("[data-filas]").addEventListener("click", (e) => {
       const bt = e.target.closest("[data-accion]");
       if (!bt) return;
-      D.cambiarEstado(bt.dataset.codigo, bt.dataset.accion);
+      const r = D.cambiarEstado(bt.dataset.codigo, bt.dataset.accion);
       pintar();
-      alerta($("[data-mensaje]"), "exito", "Estado del turno actualizado.");
+      alerta($("[data-mensaje]"), "exito", `Turno de ${esc(r.cliente)} marcado como «${ESTADOS[r.estado][0]}». <button class="btn btn--secundario btn--chico" type="button" data-deshacer="${r.codigo}">Deshacer</button>`);
+    });
+    $("[data-mensaje]").addEventListener("click", (e) => {
+      const bt = e.target.closest("[data-deshacer]");
+      if (!bt) return;
+      D.cambiarEstado(bt.dataset.deshacer, "pendiente");
+      pintar();
+      alerta($("[data-mensaje]"), "exito", "Se deshizo el cambio: el turno vuelve a estar pendiente.");
     });
     $("[data-restablecer]").addEventListener("click", () => {
       D.restablecer();

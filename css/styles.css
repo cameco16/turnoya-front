@@ -393,3 +393,6 @@ td.num, th.num { text-align: right; }
 }
 /* Sobre el fondo azul claro de la tarjeta elegida, el gris secundario no llega a 4.5:1 */
 .opcion input:checked + .opcion__caja .opcion__detalle { color: var(--tinta-2); }
+.alerta .btn { margin-left: auto; }
+.codigo-celda { font-family: var(--fuente-mono); letter-spacing: 1px; }
+.dia span { font-size: 13px; }

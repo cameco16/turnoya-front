@@ -139,6 +139,9 @@ await prueba("Panel: protege el acceso, rechaza contraseña errada y muestra la 
   esperar(await fila.count() === 1, "la reserva no aparece en el panel");
   await fila.locator("button", { hasText: "Atendido" }).click();
   esperar((await page.locator("tr", { hasText: "Cliente Panel" }).innerText()).includes("Atendido"), "no cambió el estado");
+  await page.click("[data-deshacer]");
+  esperar((await page.locator("tr", { hasText: "Cliente Panel" }).innerText()).includes("Pendiente"), "no deshizo el cambio");
+  esperar((await page.locator("tr", { hasText: "Cliente Panel" }).innerText()).includes(codigo), "la agenda no muestra el código");
 });
 
 await prueba("Gestión: el precio editado se ve en el catálogo del cliente", async (page) => {
