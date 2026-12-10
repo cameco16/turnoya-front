@@ -381,7 +381,7 @@ td.num, th.num { text-align: right; }
 
 /* ---------- MVP (Actividad 3) ---------- */
 .admin__saludo { font-size: var(--t-sm); color: #DCE4FB; }
-.acciones-fila { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.acciones-fila { display: flex; flex-wrap: nowrap; gap: var(--e-2); }
 .encabezado .campo { min-width: 180px; }
 .pie p + p { margin-top: var(--e-1); }
 .alerta a { color: inherit; font-weight: 700; }
