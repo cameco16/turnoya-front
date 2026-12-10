@@ -378,3 +378,18 @@ td.num, th.num { text-align: right; }
 @media (prefers-reduced-motion: no-preference) {
   .btn, .opcion__caja, .hora span { transition: background-color .15s ease, border-color .15s ease; }
 }
+
+/* ---------- MVP (Actividad 3) ---------- */
+.admin__saludo { font-size: var(--t-sm); color: #DCE4FB; }
+.acciones-fila { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.encabezado .campo { min-width: 180px; }
+.pie p + p { margin-top: var(--e-1); }
+.alerta a { color: inherit; font-weight: 700; }
+.barra-dato { grid-template-columns: minmax(0, 96px) minmax(0, 1fr) 40px; }
+.barra-dato > span:first-child { overflow-wrap: anywhere; }
+@media (min-width: 768px) and (max-width: 1099px) {
+  .admin__contenido .rejilla--2 { grid-template-columns: 1fr; }
+  .admin__contenido .kpis { grid-template-columns: repeat(2, 1fr); }
+}
+/* Sobre el fondo azul claro de la tarjeta elegida, el gris secundario no llega a 4.5:1 */
+.opcion input:checked + .opcion__caja .opcion__detalle { color: var(--tinta-2); }
